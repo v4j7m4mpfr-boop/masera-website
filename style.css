@@ -265,3 +265,23 @@ nav {
     padding-inline: 6px;
   }
 }
+
+
+/* ===== Evenly distribute mobile navbar links ===== */
+@media (max-width: 420px) {
+  header {
+    display: flex;
+    align-items: center;
+  }
+  nav {
+    flex: 1 1 auto;
+    justify-content: space-evenly;
+    gap: 4px;
+  }
+  nav a {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    padding-inline: 3px;
+  }
+}
