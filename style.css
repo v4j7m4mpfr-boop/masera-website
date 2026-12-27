@@ -201,3 +201,45 @@ nav a { font-size: .82rem; }
 @media (hover: none) {
   nav a:hover { background: linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05)); }
 }
+
+
+/* ===== Exact viewport width / eliminate right-edge overflow ===== */
+html, body {
+  width: 100%;
+  max-width: 100%;
+}
+body {
+  overflow-x: clip;
+}
+header {
+  left: 12px;
+  right: 12px;
+  width: auto;
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+}
+main, section, footer {
+  width: 100%;
+  max-width: 100%;
+}
+.hero, .shop, .journey, .looks, .social, .cols, .legal {
+  min-width: 0;
+  max-width: 100%;
+}
+.shop, .looks {
+  overflow: clip;
+}
+.art, .shot, .info, .copy, .looks > * {
+  min-width: 0;
+}
+img, svg {
+  max-width: 100%;
+}
+@media (max-width: 420px) {
+  header {
+    left: 8px;
+    right: 8px;
+    width: auto;
+  }
+}
