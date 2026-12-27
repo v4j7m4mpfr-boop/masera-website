@@ -285,3 +285,90 @@ nav {
     padding-inline: 3px;
   }
 }
+
+
+/* ===== Refined footer layout ===== */
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 48px;
+  padding: 12px 0 34px;
+  border-bottom: 1px solid #ffffff26;
+}
+.footer-tagline {
+  max-width: 13ch;
+  font-size: clamp(1.8rem, 4.2vw, 3.5rem);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -.055em;
+}
+.footer-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 4vw, 56px);
+  align-items: end;
+}
+.footer-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.footer-group a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 2px 0;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.footer-group a:hover {
+  opacity: .68;
+  transform: translateX(3px);
+}
+.footer-nav a {
+  color: rgba(244,243,240,.72);
+  font-size: .92rem;
+  font-weight: 500;
+}
+.footer-social a {
+  font-size: .96rem;
+  font-weight: 700;
+}
+.footer-social a span {
+  font-size: .72em;
+  opacity: .65;
+}
+.footer-whatsapp { color: #8bd5a1; }
+.footer-instagram {
+  color: #f0a5c8;
+  background: linear-gradient(90deg,#f5c36a,#f08b73,#d98bc2);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.footer-tiktok { color: #8ee8e4; }
+.cols { display: none; }
+@media (max-width: 640px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 8px 0 28px;
+  }
+  .footer-tagline {
+    max-width: 15ch;
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+  .footer-links {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .footer-group { gap: 13px; }
+  .footer-nav a { font-size: .88rem; }
+  .footer-social a { font-size: .9rem; }
+}
+@media (max-width: 360px) {
+  .footer-links { gap: 10px; }
+  .footer-social a { font-size: .82rem; }
+}
