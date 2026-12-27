@@ -27,7 +27,7 @@ $("#order").addEventListener("click", () => {
   const color = $('input[name="color"]:checked').value;
   if (!size) return ($("#msg").textContent = "Choose a size first.");
   if (!SHOP.whatsapp) return ($("#msg").textContent = "Ordering opens soon.");
-  const text = `أهلاً مسيره، عايز أطلب The curve set\nاللون: ${color}\nالمقاس: ${size.value}`;
+  const text = `أهلاً مسيره، عايز أطلب The curve set\nاللون: ${color}\nالمقاس: ${size.value}\nالشحن: مجاني داخل الإسكندرية`;
   $("#msg").textContent = "";
   window.open(`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
 });
