@@ -34,17 +34,41 @@ $("#order").addEventListener("click", () => {
 
 $("#year").textContent = new Date().getFullYear();
 
-// الخيط بيترسم مع الـ scroll
+// Story thread draws as you scroll; the Masera patch follows its moving tip.
+const story = $("#journey");
 const thread = $("#thread");
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  thread.style.strokeDasharray = "1";
-  const draw = () => {
-    const box = $("#journey").getBoundingClientRect();
-    const done = Math.min(1, Math.max(0, (innerHeight - box.top) / box.height));
-    thread.style.strokeDashoffset = 1 - done;
+const patch = story.querySelector(".patch");
+const storyCopy = story.querySelector(".journey-copy");
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && thread && patch) {
+  const length = thread.getTotalLength();
+  thread.style.strokeDasharray = length;
+  thread.style.strokeDashoffset = length;
+
+  const updateStoryMotion = () => {
+    const box = story.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, (innerHeight * .82 - box.top) / (box.height + innerHeight * .25)));
+    const point = thread.getPointAtLength(length * progress);
+    const svgBox = thread.ownerSVGElement.getBoundingClientRect();
+
+    patch.style.left = (point.x / 100 * svgBox.width) + "px";
+    patch.style.top = (point.y / 300 * svgBox.height) + "px";
+    patch.style.transform = "translate(-50%, -50%)";
+    patch.style.opacity = progress > .015 ? "1" : "0";
+    thread.style.strokeDashoffset = length * (1 - progress);
+
+    if (storyCopy) {
+      const reveal = Math.min(1, Math.max(0, (progress - .12) / .24));
+      storyCopy.style.opacity = reveal;
+      storyCopy.style.transform = "translateY(" + ((1 - reveal) * 24) + "px)";
+    }
   };
-  addEventListener("scroll", draw, { passive: true });
-  draw();
+
+  addEventListener("scroll", updateStoryMotion, { passive: true });
+  addEventListener("resize", updateStoryMotion);
+  updateStoryMotion();
+} else if (storyCopy) {
+  storyCopy.style.opacity = "1";
 }
 
 // بننوّر زرار القسم اللي ظاهر في نص الشاشة
