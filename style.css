@@ -461,3 +461,44 @@ nav {
     object-fit: cover;
   }
 }
+
+
+/* Story scroll journey: the patch follows the drawn thread */
+.journey { overflow: hidden; }
+.journey .patch {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 0;
+  width: clamp(76px, 13vw, 118px);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  will-change: left, top, transform, opacity;
+  box-shadow: 0 8px 28px rgba(0,0,0,.28);
+}
+.journey svg { z-index: 1; }
+.journey-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 34ch;
+  margin: 0 auto;
+  padding-top: 210px;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+.journey-copy h2,
+.journey-copy p { position: relative; margin: 0 auto 24px; }
+@media (max-width: 799px) {
+  .journey { min-height: 760px; }
+  .journey .patch { width: min(112px, 30vw); }
+  .journey-copy { padding-top: 220px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey .patch { position: relative; left: auto; top: auto; transform: none; opacity: 1; }
+  .journey-copy { opacity: 1; transform: none; padding-top: 0; }
+}
