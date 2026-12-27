@@ -372,3 +372,9 @@ nav {
   .footer-links { gap: 10px; }
   .footer-social a { font-size: .82rem; }
 }
+
+
+/* Nezar developer signature */
+.legal .digital-signature a{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:5px 7px;text-decoration:none;letter-spacing:.13em;font:500 9px/1.5 Archivo,Arial,sans-serif;color:rgba(244,243,240,.62);transition:color .25s,letter-spacing .25s}
+.legal .digital-signature a span{color:#c5ef37;font-weight:700}
+.legal .digital-signature a:hover{color:#f4f3f0;letter-spacing:.17em}
