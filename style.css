@@ -442,13 +442,22 @@ nav {
 }
 
 
-/* Story patch: give the dark logo image more vertical presence on phones */
+/* Story section: restore the original circular logo shape */
 @media (max-width: 799px) {
+  .journey {
+    min-height: 680px;
+    padding-top: 100px;
+    padding-bottom: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
   .journey .patch {
     width: min(190px, 58vw);
-    height: 250px;
-    aspect-ratio: auto;
-    border-radius: 100px;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
     object-fit: cover;
   }
 }
