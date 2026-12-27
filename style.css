@@ -76,3 +76,128 @@ nav a:hover{background:rgba(255,255,255,.28)}
 nav a:active{transform:scale(.94)}
 nav a[aria-current]{background:rgba(255,255,255,.9);color:var(--ink)}
 @media(max-width:380px){nav a{padding:9px 10px}}
+
+
+/* ===== Responsive refinement: phone, tablet and desktop ===== */
+html { scroll-padding-top: 88px; }
+body { min-width: 320px; }
+header {
+  width: calc(100% - 32px);
+  max-width: 1120px;
+  gap: 12px;
+}
+.logo { flex: 0 0 auto; white-space: nowrap; }
+nav { align-items: center; min-width: 0; }
+nav a { font-size: .82rem; }
+
+/* Keep all media fluid and prevent grid children from forcing overflow. */
+.hero, .shop, .journey, .looks, .social, footer { min-width: 0; }
+.shop > *, .looks > *, .cols > * { min-width: 0; }
+.art img, .shot img, .looks img, #stitch { display: block; }
+
+/* Small phones */
+@media (max-width: 420px) {
+  header {
+    top: 8px;
+    width: calc(100% - 16px);
+    padding: 6px;
+    gap: 6px;
+  }
+  .logo { gap: 5px; font-size: .82rem; }
+  .logo img { width: 29px; height: 29px; }
+  nav { gap: 3px; }
+  nav a {
+    padding: 7px 7px;
+    font-size: .68rem;
+    letter-spacing: -.02em;
+  }
+  .copy { padding: 0 18px 26px; gap: 10px; }
+  .copy .ar { font-size: 2rem; }
+  h1 { font-size: clamp(2rem, 10vw, 2.7rem); }
+  .copy > p:not(.ar) { max-width: 32ch; font-size: .92rem; }
+  .btn { padding: 14px 21px; }
+  .info { padding: 28px 18px 48px; gap: 17px; }
+  .journey { padding: 64px 20px 76px; }
+  .patch { width: min(190px, 58vw); }
+  .looks { gap: 7px; padding: 48px 8px; }
+  .looks h2 { padding-inline: 8px; }
+  .social { padding: 40px 16px; }
+  .social i { width: 48px; height: 48px; }
+  footer { padding: 44px 16px 24px; }
+  .cols { grid-template-columns: 1fr; gap: 16px; }
+  .legal { font-size: .72rem; }
+}
+
+/* Larger phones and portrait tablets */
+@media (min-width: 421px) and (max-width: 899px) {
+  header { max-width: 720px; }
+  .hero { min-height: auto; }
+  .art { aspect-ratio: 16 / 10; min-height: 0; }
+  .copy { padding: 0 7vw 44px; margin-top: -12px; }
+  .copy h1 { max-width: 14ch; }
+  .shop { max-width: 760px; margin-inline: auto; }
+  .shot { padding: 24px 24px 0; }
+  .shot img { max-height: 680px; object-fit: cover; }
+  .info { padding: 32px 24px 56px; }
+  .looks { gap: 14px; padding: 64px 20px; }
+  .social { max-width: 600px; }
+}
+
+/* Landscape tablets and compact laptops */
+@media (min-width: 700px) and (max-width: 899px) {
+  .hero { display: grid; grid-template-columns: 1.05fr .95fr; min-height: 720px; }
+  .art { order: 2; height: 100%; aspect-ratio: auto; }
+  .art::after { background: linear-gradient(90deg,#07070a,transparent 35%); }
+  .copy { align-self: center; margin: 0; padding: 100px 28px 40px; }
+  .copy .ar { font-size: 2.6rem; }
+  .copy h1 { font-size: clamp(2.5rem, 5vw, 3.6rem); }
+  .shot { padding: 28px 28px 0; }
+  .info { padding: 32px 32px 64px; }
+}
+
+/* Desktop and wide screens */
+@media (min-width: 900px) {
+  header { top: 18px; padding: 9px 12px; }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    height: min(900px, 100svh);
+    min-height: 680px;
+  }
+  .art { order: 2; min-height: 0; }
+  .copy { align-self: center; margin: 0; padding: 100px clamp(40px, 6vw, 100px) 48px; }
+  .copy h1 { max-width: 11ch; }
+  .shop {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
+    gap: clamp(24px, 4vw, 64px);
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 36px clamp(24px, 4vw, 56px) 72px;
+  }
+  .shot { position: sticky; top: 104px; align-self: start; padding: 0; }
+  .shot img { aspect-ratio: 4 / 5; max-height: 780px; }
+  .info { padding: 28px 0 48px; }
+  .looks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1200px;
+    padding: 88px 28px;
+  }
+  .looks h2, .looks .wide { grid-column: 1 / -1; }
+  .looks .wide { aspect-ratio: 2.2 / 1; }
+  .social { padding: 72px 24px; }
+  footer { padding: 72px 32px 28px; }
+}
+
+/* Very wide desktop: maintain readable content widths. */
+@media (min-width: 1440px) {
+  .copy { padding-left: max(80px, calc((100vw - 1280px) / 2)); }
+  .journey { padding-block: 112px 128px; }
+  .looks { max-width: 1320px; }
+}
+
+/* Avoid hover-only assumptions on touch devices and respect reduced motion. */
+@media (hover: none) {
+  nav a:hover { background: linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05)); }
+}
