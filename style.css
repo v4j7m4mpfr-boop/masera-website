@@ -502,3 +502,43 @@ nav {
   .journey .patch { position: relative; left: auto; top: auto; transform: none; opacity: 1; }
   .journey-copy { opacity: 1; transform: none; padding-top: 0; }
 }
+
+
+/* Alexandria-wide complimentary shipping */
+.shipping-banner {
+  position: sticky;
+  top: 0;
+  z-index: 7;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  background: var(--ink);
+  color: var(--white);
+  text-align: center;
+  font-size: .68rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+header { top: 46px; }
+.shipping-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  padding: 10px 14px;
+  border: 1px solid rgba(12,13,17,.16);
+  border-radius: 99px;
+  background: rgba(244,243,240,.62);
+  font-size: .88rem;
+  font-weight: 600;
+}
+.shipping-note span { font-size: 1rem; }
+@media (max-width: 420px) {
+  header { top: 42px; }
+  .shipping-banner { min-height: 32px; font-size: .59rem; letter-spacing: .09em; }
+  .shipping-note { font-size: .82rem; padding: 9px 12px; }
+}
+@media (min-width: 900px) { header { top: 50px; } }
