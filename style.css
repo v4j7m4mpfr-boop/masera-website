@@ -402,6 +402,7 @@ nav {
 @media (min-width: 900px) {
   header nav a {
     font-size: .76rem;
-    padding: 7px 10px;
+    padding: 7px 6px;
+    flex: 0 1 auto;
   }
 }
